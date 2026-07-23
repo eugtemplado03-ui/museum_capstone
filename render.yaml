@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: museo-sang-bata-sa-negros
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_ADMIN_USER
+        value: admin
+      - key: SEED_ADMIN_PASS
+        value: museum-admin-2026
